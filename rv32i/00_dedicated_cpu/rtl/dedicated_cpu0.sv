@@ -7,7 +7,7 @@ module dedicated_cpu0(
 	logic asrc_sel,aload,out_sel;
 
 	control_unit	U_CONTROL_UNIT(.*);
-	data_path			U_DATA_PATH(.*);
+	data_path		U_DATA_PATH(.*);
 
 endmodule
 
@@ -15,8 +15,8 @@ endmodule
 
 
 module control_unit(
-	input			logic					clk,
-	input			logic					rst,
+	input		logic					clk,
+	input		logic					rst,
 	output		logic					asrc_sel,
 	output		logic					aload,
 	output		logic					out_sel
@@ -33,27 +33,27 @@ module control_unit(
 	always_comb begin
 		n_state		= c_state;
 		asrc_sel	= 0;
-		aload			= 0;
+		aload		= 0;
 		out_sel		= 0;
 
 		case (c_state)
 			s1: begin
 				asrc_sel	= 1'b0;
-				aload			= 1'b1;
+				aload		= 1'b1;
 				out_sel		= 1'b0;
 				n_state		= s2;
 			end
 
 			s2 : begin
 				asrc_sel	= 1'b1;
-				aload			= 1'b1;
+				aload		= 1'b1;
 				out_sel		= 1'b0;
 				n_state		= s3;
 			end
 
 			s3 : begin
 				asrc_sel	= 1'b0;
-				aload			= 1'b0;
+				aload		= 1'b0;
 				out_sel		= 1'b1;
 				n_state		= s3;
 			end
@@ -67,11 +67,11 @@ endmodule
 
 
 module data_path(
-	input		logic					clk,
-	input		logic					rst,
-	input		logic					asrc_sel,
-	input		logic					aload,
-	input		logic					out_sel,
+	input	logic			clk,
+	input	logic			rst,
+	input	logic			asrc_sel,
+	input	logic			aload,
+	input	logic			out_sel,
 	output	logic	[31:0]	out
 );
 
@@ -86,13 +86,13 @@ module data_path(
 		.mux_out(asrc_mux)
 	);
 
-	reg_a		U_REG_A(
+	reg_a	U_REG_A(
 		.*,
 		.d(asrc_mux),
 		.q(areg_q)
 	);
 
-	alu			U_ALU(
+	alu		U_ALU(
 		.a(areg_q),
 		.b(32'd1),
 		.alu_result(alu_result)
@@ -101,7 +101,7 @@ module data_path(
 endmodule
 
 module mux_2x1(
-	input		logic					asrc_sel,
+	input		logic			asrc_sel,
 	input		logic [31:0]	in0,
 	input		logic [31:0]	in1,
 	output	logic [31:0]	mux_out
@@ -111,17 +111,17 @@ module mux_2x1(
 endmodule
 
 module reg_a(
-	input		logic					clk,
-	input		logic					rst,
-	input		logic					aload,
-	input		logic [31:0]	d,
+	input	logic			clk,
+	input	logic			rst,
+	input	logic			aload,
+	input	logic [31:0]	d,
 	output	logic [31:0]	q
 );
 
 	logic [31:0] reg_a;
 
 	always_ff @(posedge clk, posedge rst) begin
-		if(rst)			q <= 0;
+		if(rst)		q <= 0;
 		else begin
 			if(aload) q <= d;
 		end
@@ -130,8 +130,8 @@ module reg_a(
 endmodule
 
 module alu(
-	input		logic [31:0] a,
-	input		logic [31:0] b,
+	input	logic [31:0] a,
+	input	logic [31:0] b,
 	output	logic [31:0] alu_result
 );
 
