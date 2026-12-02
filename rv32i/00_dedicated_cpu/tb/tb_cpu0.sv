@@ -17,7 +17,7 @@ module tb_cpu0();
 	initial begin
 		#10;
 		rst = 0;
-		#40;
+		#220;
 		$display("out = %d", out);
 		$finish;
 	end
