@@ -5,15 +5,17 @@ module rv32i_datapath
     input  logic        clk,
     input  logic        rst,
     input  logic [31:0] instr,
-    input  logic        rf_we,
-    input  logic        alusrc,
-    input  logic [ 3:0] alu_control,
-    output logic [31:0] daddr,
-    output logic [31:0] dwdata,
+    input  logic        rf_we,          // from control unit
+    input  logic        alusrc,         // ""
+    input  logic [ 3:0] alu_control,    // ""
+    input  logic        wbsrc,          // ""
+    input  logic [31:0] drdata,         // from data memory
+    output logic [31:0] daddr,          // to data memory
+    output logic [31:0] dwdata,         // to data memory
     output logic [31:0] pc
 );
     logic [31:0] rd1, rd2;
-    logic [31:0] alu_result, imm_ext, alusrc_mux;
+    logic [31:0] alu_result, imm_ext, alusrc_mux, wb_mux;
 
     rtype_e rtpye_dbg;
     assign rtpye_dbg = rtype_e'(alu_control);
@@ -24,11 +26,12 @@ module rv32i_datapath
 
     register_file U_REG_FILE (
         .clk  (clk),
+				.rst	(rst),
         .rf_we(rf_we),         // register file write enable
         .ra1  (instr[19:15]),  // register source1 address : rs1
         .ra2  (instr[24:20]),  // register source2 address : rs2
         .wa   (instr[11:7]),   // register destination address : rd
-        .wd   (alu_result),    // write back data from alu
+        .wd   (wb_mux),        // write back data from alu
         .rd1  (rd1),           // output rs1 data
         .rd2  (rd2)            // output rs2 data
     );
@@ -45,11 +48,18 @@ module rv32i_datapath
         .mux_out(alusrc_mux)
     );
 
-    alu u_ALU (
+    alu U_ALU (
         .in1        (rd1),
         .in2        (alusrc_mux),
         .alu_control(alu_control),
         .alu_result (alu_result)
+    );
+
+    mux_wb U_WB_MUX (
+        .sel    (wbsrc),
+        .in0    (alu_result),
+        .in1    (drdata),
+        .mux_out(wb_mux)
     );
 
     program_counter U_PC (
@@ -61,6 +71,7 @@ endmodule
 
 module register_file (
     input  logic        clk,
+		input	 logic				rst,
     input  logic        rf_we,  // register file write enable
     input  logic [ 4:0] ra1,    // register source1 address : rs1
     input  logic [ 4:0] ra2,    // register source2 address : rs2
@@ -70,19 +81,30 @@ module register_file (
     output logic [31:0] rd2     // output rs2 data
 );
 
-    logic [31:0] register_file[0:31];
+    logic [31:0] register_file[1:31];
     // to Initial for testbench
     // init register x1~x31 : write 1 ~ 31
-    integer i;
-    initial begin
-        for (i = 1; i<32; i++) begin
+	`ifdef SIM_DEBUG
+		`ifdef VIVADO
+			integer i;
+			initial begin
+					for (i = 1; i<32; i = i + 1) begin
             register_file [i] = i;
-        end
-    end
-
-    always_ff @(posedge clk) begin
-        if (rf_we) begin
-            register_file[wa] <= wd; // rd
+					end
+			end
+		`endif
+	`endif
+	always_ff @(posedge clk) begin
+	`ifdef VCS
+		if(rst) begin
+			for(int i = 1; i<32; i++)
+					register_file[i] <= i;
+		end
+		else
+		`endif
+      if (rf_we) begin
+				if(wa!=0)
+          register_file[wa] <= wd; // rd
         end
     end
 
@@ -159,18 +181,37 @@ module imm_extends (
             OP_STYPE : begin
                 imm_ext = {{20{instr[31]}}, instr[31:25], instr[11:7]};
             end
+            OP_ILTYPE, OP_ITYPE : begin
+                imm_ext = {{20{instr[31]}}, instr[31:20]};
+            end
         endcase
     end
 endmodule
 
 module mux_2x1 (
-    input sel,
-    input  [31:0]  in0,
-    input  [31:0] in1,
-    output [31:0] mux_out
+    input  logic         sel,
+    input  logic [31:0]  in0,
+    input  logic [31:0] in1,
+    output logic [31:0] mux_out
 );
 
     assign mux_out = (sel) ? in1 : in0;
+endmodule
+
+module mux_wb (
+    input  logic         sel,
+    input  logic [31:0]  in0,
+    input  logic [31:0]  in1,
+    output logic [31:0]  mux_out
+);
+
+    always_comb begin
+        mux_out = 32'd0;
+        case(sel)
+        1'b0 : mux_out = in0;
+        1'b1 : mux_out = in1;
+        endcase
+    end
 endmodule
 
 // program counter logic

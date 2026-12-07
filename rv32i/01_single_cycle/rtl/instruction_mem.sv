@@ -27,9 +27,15 @@ module instruction_mem (
         instr_rom[4] = 32'h404555b3;
         // x12 = x4 >>> x2
         instr_rom[5] = 32'h40225633;
+
         // stype
         // M[x3 + 9] = x11, mem addr : 12
         instr_rom[6] = 32'h00b1a4a3;
+
+
+        // IL type LW
+        // rd = M[rs1+imm][31:0] rd = x12, r1 = x3, imm = 9
+        instr_rom[7] = 32'h0091a603;        
 
         // x13 = x8 >> x2  (SRL)
         // 0000000 : 00010 : 01000 : 101 : 01101 : 0110011
