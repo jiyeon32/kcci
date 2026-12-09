@@ -11,18 +11,18 @@ module tb_rv32i();
 
     always #5 clk = ~clk;
 
-	`ifdef VCS
-		initial begin
-			$fsdbDumpfile("wave.fsdb");
-			$fsdbDumpvars(0,tb_rv32i);
-		end
-	`endif
+        `ifdef VCS
+                initial begin
+                        $fsdbDumpfile("wave.fsdb");
+                        $fsdbDumpvars(0,tb_rv32i);
+                end
+        `endif
 
     initial begin
         #10;
         rst = 0;
 
-        #150;
+        #1000;
 
         $finish;
     end
