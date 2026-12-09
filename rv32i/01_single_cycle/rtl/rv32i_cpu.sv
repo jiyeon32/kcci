@@ -15,9 +15,12 @@ module rv32i_cpu (
 );
 
     logic       rf_we;
+		logic				branch;
+		logic				jal;
+		logic				jalr;
     logic [3:0] alu_control;
     logic       alusrc;
-    logic       wbsrc;
+    logic [2:0] wbsrc;
 
     rv32i_control_unit U_RV32I_UNIT (
         .opcode(instr[6:0]),
