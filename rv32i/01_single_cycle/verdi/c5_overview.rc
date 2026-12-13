@@ -1,0 +1,15 @@
+Magic 271485
+; 캡처5 cyc0~259 (0~2610ns) 전체 개요 (축소: a/sum 누적, sp 왕복)
+; Verdi: wave.fsdb 연 뒤 File > Restore Signal
+
+addGroup "OVERVIEW"
+addSignal -h 15 /tb_rv32i/clk
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/instr_addr[31:0]
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/jal
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/jalr
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/b_taken
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[2][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[8][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[236][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[232][7:0]

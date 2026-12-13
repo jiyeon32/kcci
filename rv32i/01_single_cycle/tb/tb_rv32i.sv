@@ -14,7 +14,7 @@ module tb_rv32i();
         `ifdef VCS
                 initial begin
                         $fsdbDumpfile("wave.fsdb");
-                        $fsdbDumpvars(0,tb_rv32i);
+                        $fsdbDumpvars(0,tb_rv32i,"+mda"); // +mda : register_file, data_ram 배열도 덤프
                 end
         `endif
 
@@ -22,7 +22,7 @@ module tb_rv32i();
         #10;
         rst = 0;
 
-        #1000;
+        #2700;  // C 프로그램(main+adder) 260사이클 = ~2605ns
 
         $finish;
     end

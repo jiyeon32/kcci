@@ -1,0 +1,33 @@
+Magic 271485
+; 캡처2 cyc8~17 (85~185ns) while 진입/조건분기 / a=a+1 / 인자전달 / call adder
+; Verdi: wave.fsdb 연 뒤 File > Restore Signal
+
+addGroup "COMMON"
+addSignal -h 15 /tb_rv32i/clk
+addSignal -h 15 /tb_rv32i/rst
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/instr_addr[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/instr[31:0]
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/opcode_dbg[6:0]
+
+addGroup "CTRL_DP"
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/rf_we
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/wbsrc[2:0]
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/dwe
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/branch
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/jal
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/b_taken
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/imm_ext[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/daddr[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/drdata[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/wb_mux[31:0]
+
+addGroup "REG"
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[1][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[11][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[14][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[15][31:0]
+
+addGroup "STACK"
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[236][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[232][7:0]

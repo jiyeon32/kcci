@@ -1,0 +1,38 @@
+Magic 271485
+; 캡처3 cyc17~31 (175~325ns) adder 함수: 프롤로그 / 인자저장 / add / 에필로그 / jr ra
+; Verdi: wave.fsdb 연 뒤 File > Restore Signal
+
+addGroup "COMMON"
+addSignal -h 15 /tb_rv32i/clk
+addSignal -h 15 /tb_rv32i/rst
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/instr_addr[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/instr[31:0]
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/opcode_dbg[6:0]
+
+addGroup "CTRL_DP"
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/rf_we
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/wbsrc[2:0]
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/dwe
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/jal
+addSignal -h 15 /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_UNIT/jalr
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/imm_ext[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/daddr[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/dwdata[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/drdata[31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/alu_result[31:0]
+
+addGroup "REG"
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[1][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[2][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[8][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[11][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[14][31:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[15][31:0]
+
+addGroup "STACK"
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[220][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[216][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[217][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[204][7:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_rv32i/dut/U_DATA_MEM/data_ram[200][7:0]
